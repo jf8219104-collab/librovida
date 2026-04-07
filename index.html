@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Libro de la Vida - Amor Eterno</title>
+<style>
+body {
+  margin:0;
+  background: radial-gradient(circle at center, #1a0000, #000);
+  color:#ffd1dc;
+  font-family: Georgia, serif;
+  overflow-y:auto;
+}
+
+/* Fondo partículas */
+canvas {
+  position:fixed;
+  top:0; left:0;
+  z-index:-1;
+}
+
+/* Flores */
+.flower {
+  position:fixed;
+  color:orange;
+  font-size:18px;
+  animation: float 8s linear infinite;
+}
+
+/* Calaveras */
+.skull {
+  position:fixed;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform:translateY(100vh); opacity:0; }
+  20%{opacity:1;}
+  to { transform:translateY(-10vh); opacity:0; }
+}
+
+.container {
+  display:none;
+  margin:80px auto;
+  max-width:650px;
+  background: rgba(0,0,0,0.75);
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(255,0,0,0.5);
+}
+
+h1 {
+  opacity:0;
+  transition:2s;
+}
+
+#texto {
+  white-space: pre-line;
+  font-size:18px;
+  line-height:1.6;
+}
+
+.btn {
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+  background:linear-gradient(45deg, red, orange);
+  color:white;
+}
+
+.final {
+  opacity:0;
+  margin-top:20px;
+  font-size:26px;
+  transition:2s;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform:scale(1); }
+  50% { transform:scale(1.1); }
+  100% { transform:scale(1); }
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<button class="btn" onclick="iniciar()">💀 Iniciar historia 💀</button>
+
+<div class="container" id="contenido">
+  <h1 id="titulo">Para Anahí ❤️</h1>
+  <div id="texto"></div>
+  <div class="final" id="final">❤️ Nuestro amor vive más allá de la vida ❤️</div>
+</div>
+
+<audio id="audio" loop>
+  <source src="tu-cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const mensaje = `Dicen que la muerte separa...
+
+pero contigo aprendí lo contrario.
+
+Anahí...
+ni el tiempo,
+ni la distancia,
+ni la vida misma
+podrán borrar lo que siento por ti.
+
+Porque amarte...
+no es solo vivir un momento,
+es prometer eternidad.
+
+Y si existiera otra vida,
+te volvería a elegir,
+una y otra vez.`;
+
+function iniciar(){
+  document.querySelector('.btn').style.display='none';
+  document.getElementById('contenido').style.display='block';
+  document.getElementById('audio').play();
+
+  setTimeout(()=>{
+    document.getElementById('titulo').style.opacity=1;
+  },500);
+
+  escribir();
+  elementos();
+}
+
+function escribir(){
+  let i=0;
+  const cont=document.getElementById('texto');
+
+  function typing(){
+    if(i<mensaje.length){
+      cont.innerHTML+=mensaje.charAt(i);
+      i++;
+      setTimeout(typing,90);
+    } else {
+      document.getElementById('final').style.opacity=1;
+    }
+  }
+  typing();
+}
+
+function elementos(){
+  setInterval(()=>{
+    let e=document.createElement('div');
+    e.className='skull';
+    e.innerHTML='💀';
+    e.style.left=Math.random()*100+'vw';
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6000);
+  },400);
+
+  setInterval(()=>{
+    let f=document.createElement('div');
+    f.className='flower';
+    f.innerHTML='🌼';
+    f.style.left=Math.random()*100+'vw';
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),8000);
+  },600);
+}
+
+/* Partículas canvas */
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='rgba(255,100,100,0.5)';
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.y-=0.3;
+    if(p.y<0) p.y=canvas.height;
+  });
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
